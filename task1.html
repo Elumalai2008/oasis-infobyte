@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Temp Conversion Tool</title>
+
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background: linear-gradient(to right, #1d2671, #c33764);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            width: 340px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 13px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 9px;
+            font-size: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .output {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .warning {
+            color: red;
+            font-size: 13px;
+        }
+
+        .btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 11px;
+            background: #1d2671;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #141a4f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Temperature Converter</h1>
+
+    <div class="field">
+        <label>Enter Temperature</label>
+        <input type="number" id="value" placeholder="">
+    </div>
+
+    <div class="field">
+        <label>Select Unit</label>
+        <select id="unit">
+            <option value="c">Celsius</option>
+            <option value="f">Fahrenheit</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Converted Result</label>
+        <div class="output" id="output">--</div>
+    </div>
+
+    <button class="btn" onclick="calculate()">Convert</button>
+</div>
+
+<script>
+    function calculate() {
+        let value = document.getElementById("value").value;
+        let unit = document.getElementById("unit").value;
+        let output = document.getElementById("output");
+
+        
+        output.innerHTML = "--";
+
+      
+
+        value = Number(value);
+
+        if (unit === "c") {
+            let f = (value * 9 / 5) + 32;
+            output.innerHTML = f.toFixed(2) + " °F";
+        } else {
+            let c = (value - 32) * 5 / 9;
+            output.innerHTML = c.toFixed(2) + " °C";
+        }
+    }
+</script>
+
+</body>
+</html>
